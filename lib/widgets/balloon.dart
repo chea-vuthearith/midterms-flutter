@@ -76,12 +76,18 @@ class _AnimatedBalloonWidgetState extends State<AnimatedBalloonWidget>
     );
 
     _controllerFloatUp.addStatusListener((status) {
+      if (status == AnimationStatus.forward) {
+    _controllerRotateDegrees.repeat(reverse: true);
+      }
+      if (status == AnimationStatus.reverse || status == AnimationStatus.dismissed) {
+        _controllerRotateDegrees.stop();
+        _controllerRotateDegrees.reset();
+      }
       if (status == AnimationStatus.completed) {
         _controllerFlyAway.forward();
       }
     });
 
-    _controllerRotateDegrees.repeat(reverse: true);
     _controllerPulse.repeat(reverse: true);
   }
 
