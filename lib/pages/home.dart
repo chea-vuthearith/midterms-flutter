@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/balloon.dart';
+import '../widgets/clouds.dart';
 
 class HomeScreen extends StatelessWidget {
   @override
@@ -11,7 +12,12 @@ class HomeScreen extends StatelessWidget {
           physics: NeverScrollableScrollPhysics(),
           child: Padding(
             padding: EdgeInsets.all(16.0),
-            child: Column(children: <Widget>[AnimatedBalloonWidget()]),
+            child: Stack(
+              children: <Widget>[
+                AnimatedBalloonWidget(),
+                AnimatedCloudsWidget(),
+              ],
+            ),
           ),
         ),
       ),
