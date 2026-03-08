@@ -14,8 +14,8 @@ class HomeScreen extends StatelessWidget {
             padding: EdgeInsets.all(16.0),
             child: Stack(
               children: <Widget>[
-                AnimatedBalloonWidget(),
                 AnimatedCloudsWidget(),
+                AnimatedBalloonWidget(),
               ],
             ),
           ),

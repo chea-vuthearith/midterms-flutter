@@ -19,8 +19,8 @@ class _AnimatedBalloonWidgetState extends State<AnimatedBalloonWidget>
   late AnimationController _controllerRotateDegrees;
   late Animation<double> _animationRotateDegrees;
 
-  double _balloonX = 0;
-  double _balloonY = 0;
+  late AnimationController _controllerPulse;
+  late Animation<double> _animationPulse;
 
   @override
   void initState() {
@@ -38,17 +38,13 @@ class _AnimatedBalloonWidgetState extends State<AnimatedBalloonWidget>
       vsync: this,
     );
 
-    _controllerFloatUp.addStatusListener((status) {
-      print('FloatUp Status: $status');
-      if (status == AnimationStatus.completed) {
-        setState(() {});
-        _controllerRotateDegrees.repeat(reverse: true);
-      } else if (status == AnimationStatus.dismissed) {
-        setState(() {});
-        _controllerRotateDegrees.stop();
-        _controllerRotateDegrees.reset();
-      }
-    });
+    _controllerPulse = AnimationController(
+      duration: Duration(milliseconds: 500),
+      vsync: this,
+    );
+
+    _controllerRotateDegrees.repeat(reverse: true);
+    _controllerPulse.repeat(reverse: true);
   }
 
   @override
@@ -56,15 +52,15 @@ class _AnimatedBalloonWidgetState extends State<AnimatedBalloonWidget>
     _controllerFloatUp.dispose();
     _controllerGrowSize.dispose();
     _controllerRotateDegrees.dispose();
+    _controllerPulse.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    double _balloonHeight = MediaQuery.of(context).size.height / 2;
-    double _balloonWidth = MediaQuery.of(context).size.height / 3;
-    double _balloonBottomLocation =
-        MediaQuery.of(context).size.height - _balloonHeight;
+    double screenHeight = MediaQuery.of(context).size.height;
+    double _balloonWidth = screenHeight / 3;
+    double _balloonBottomLocation = MediaQuery.of(context).size.height * 0.6;
 
     _animationRotateDegrees = Tween(begin: -10.0, end: 10.0).animate(
       CurvedAnimation(
@@ -89,6 +85,10 @@ class _AnimatedBalloonWidgetState extends State<AnimatedBalloonWidget>
       ),
     );
 
+    _animationPulse = Tween(begin: 1.0, end: 1.05).animate(
+      CurvedAnimation(parent: _controllerPulse, curve: Curves.bounceInOut),
+    );
+
     return AnimatedBuilder(
       animation: Listenable.merge([
         _animationFloatUp,
@@ -96,23 +96,17 @@ class _AnimatedBalloonWidgetState extends State<AnimatedBalloonWidget>
         _animationGrowSize,
       ]),
       builder: (context, child) {
-        return Transform.rotate(
-          angle:
-              _animationRotateDegrees.value * 0.0174533, // Convert to radians
-          child: Container(
-            margin: EdgeInsets.only(top: _balloonY, left: _balloonX),
-            width: _animationGrowSize.value,
+        return Container(
+          margin: EdgeInsets.only(top: _animationFloatUp.value),
+          width: _animationGrowSize.value * _animationPulse.value,
+          child: Transform.rotate(
+            angle:
+                _animationRotateDegrees.value * 0.0174533, // Convert to radians
             child: child,
           ),
         );
       },
       child: GestureDetector(
-        onPanUpdate: (DragUpdateDetails details) {
-          setState(() {
-            _balloonX = max(details.globalPosition.dx - _balloonWidth / 2, 0);
-            _balloonY = max(details.globalPosition.dy - _balloonHeight / 2, 0);
-          });
-        },
         onTap: () {
           if (_controllerFloatUp.isCompleted) {
             _controllerFloatUp.reverse();
@@ -137,22 +131,16 @@ class _AnimatedBalloonWidgetState extends State<AnimatedBalloonWidget>
                       BlendMode.srcIn,
                     ),
                     child: Image.asset(
-                      'lib/assets/images/BeginningGoogleFlutter-Balloon.png',
-                      height: _balloonHeight,
-                      width: _balloonWidth,
+                      'assets/images/Blue_Dotted_Balloon_PNG_Clipart.png',
                     ),
                   ),
                 ),
               ),
             ),
             Image.asset(
-              'lib/assets/images/BeginningGoogleFlutter-Balloon.png',
-              height: _balloonHeight,
-              width: _balloonWidth,
+              'assets/images/Blue_Dotted_Balloon_PNG_Clipart.png',
               errorBuilder: (context, error, stackTrace) {
                 return Container(
-                  height: _balloonHeight,
-                  width: _balloonWidth,
                   color: Colors.blue,
                   child: Center(
                     child: Column(
