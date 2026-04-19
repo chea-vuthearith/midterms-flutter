@@ -1,70 +1,62 @@
 import 'package:flutter/material.dart';
+import 'birthday.dart';
+import 'gratitude.dart';
+import 'reminder.dart';
 
 class Home extends StatefulWidget {
   @override
   _HomeState createState() => _HomeState();
 }
 
-class _HomeState extends State<Home> {
+class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(vsync: this, length: 3);
+    _tabController.addListener(_tabChanged);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  void _tabChanged() {
+    if (_tabController.indexIsChanging) {
+      print('Tab changed to: ${_tabController.index}');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('BottomAppBar'),
-      ),
-      body: SafeArea(
-        child: Center(
-          child: Text(
-            'Welcome to the BottomAppBar Example!',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-        ),
-      ),
-      bottomNavigationBar: BottomAppBar(
-        color: Colors.blue.shade200,
-        shape: CircularNotchedRectangle(),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: <Widget>[
-            IconButton(
-              icon: Icon(Icons.access_alarm),
-              color: Colors.white,
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Alarm Icon Pressed")),
-                );
-              },
-            ),
-            IconButton(
-              icon: Icon(Icons.bookmark_border),
-              color: Colors.white,
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Bookmark Icon Pressed")),
-                );
-              },
-            ),
-            IconButton(
-              icon: Icon(Icons.email),
-              color: Colors.white,
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Email Icon Pressed")),
-                );
-              },
-            ),
+        title: Text('TabBar Example'),
+        bottom: TabBar(
+          controller: _tabController,
+          labelColor: Colors.white,
+          unselectedLabelColor: Colors.white70,
+          indicatorColor: Colors.yellow,
+          indicatorWeight: 3.0,
+          indicatorSize: TabBarIndicatorSize.label,
+          tabs: [
+            Tab(icon: Icon(Icons.cake), text: 'Birthdays'),
+            Tab(icon: Icon(Icons.sentiment_satisfied), text: 'Gratitude'),
+            Tab(icon: Icon(Icons.access_alarm), text: 'Reminders'),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        child: Icon(Icons.add),
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("Floating Action Button Pressed")),
-          );
-        },
+      body: TabBarView(
+        controller: _tabController,
+        children: <Widget>[
+          Birthdays(),
+          Gratitude(),
+          Reminders(),
+        ],
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
     );
   }
 }
