@@ -32,24 +32,16 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('BottomNavigationBar'),
-      ),
+      appBar: AppBar(title: Text('BottomNavigationBar')),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(16.0),
-          child: _currentPage,
-        ),
+        child: Padding(padding: EdgeInsets.all(16.0), child: _currentPage),
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         selectedItemColor: Colors.blue,
         unselectedItemColor: Colors.grey,
         items: [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.cake),
-            label: 'Birthdays',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.cake), label: 'Birthdays'),
           BottomNavigationBarItem(
             icon: Icon(Icons.sentiment_satisfied),
             label: 'Gratitude',
