@@ -49,7 +49,7 @@ class Home extends StatelessWidget {
 
   Widget _buildJournalHeaderImage() {
     return Image(
-      image: AssetImage('assets/images/BeginningGoogleFlutter-Balloon.png'),
+      image: AssetImage('assets/images/images/present.jpg'),
       fit: BoxFit.cover,
     );
   }
@@ -142,15 +142,15 @@ class Home extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         CircleAvatar(
-          backgroundImage: AssetImage('assets/images/BeginningGoogleFlutter-Balloon.png'),
+          backgroundImage: AssetImage('assets/images/images/salmon.jpg'),
           radius: 40.0,
         ),
         CircleAvatar(
-          backgroundImage: AssetImage('assets/images/Blue_Dotted_Balloon_PNG_Clipart.png'),
+          backgroundImage: AssetImage('assets/images/images/asparagus.jpg'),
           radius: 40.0,
         ),
         CircleAvatar(
-          backgroundImage: AssetImage('assets/images/Cartoon_Clouds_Set_Transparent_PNG_Clip_Art_Image.png'),
+          backgroundImage: AssetImage('assets/images/images/strawberries.jpg'),
           radius: 40.0,
         ),
         SizedBox(
