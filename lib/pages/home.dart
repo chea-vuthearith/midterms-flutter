@@ -34,11 +34,11 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('TabBar Example'),
+        title: Text('My Tab bar'),
         bottom: TabBar(
           controller: _tabController,
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.white70,
+          labelColor: Colors.blue,
+          unselectedLabelColor: Colors.black,
           indicatorColor: Colors.yellow,
           indicatorWeight: 3.0,
           indicatorSize: TabBarIndicatorSize.label,
@@ -51,11 +51,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
       ),
       body: TabBarView(
         controller: _tabController,
-        children: <Widget>[
-          Birthdays(),
-          Gratitude(),
-          Reminders(),
-        ],
+        children: <Widget>[Birthdays(), Gratitude(), Reminders()],
       ),
     );
   }
