@@ -12,11 +12,9 @@ class SliverAppBarWidget extends StatelessWidget {
       pinned: true,
       flexibleSpace: FlexibleSpaceBar(
         title: const Text('Parallax Effect'),
-        background: Image.asset(
-          'assets/images/BeginningGoogleFlutter-Balloon.png',
-          fit: BoxFit.cover,
-        ),
+        background: Image.asset('assets/images/desk.jpg', fit: BoxFit.cover),
       ),
     );
   }
 }
+
