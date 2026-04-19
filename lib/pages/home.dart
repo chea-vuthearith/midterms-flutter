@@ -93,7 +93,7 @@ class _HomeState extends State<Home> {
       scale: _currentScale,
       child: Transform.translate(
         offset: _currentOffset,
-        child: Image.asset('assets/images/BeginningGoogleFlutter-Balloon.png'),
+        child: Image.asset('assets/images/elephant.jpg'),
       ),
     );
   }
