@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
 import 'pages/home.dart';
 
-void main() => runApp(MyApp());
+void main() {
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'BottomAppBar',
+      title: 'Navigation Demo',
       theme: ThemeData(
         primarySwatch: Colors.blue,
+        useMaterial3: true,
       ),
       home: Home(),
+      debugShowCheckedModeBanner: false,
     );
   }
 }

@@ -6,65 +6,113 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  Offset _startLastOffset = Offset.zero;
+  Offset _lastOffset = Offset.zero;
+  Offset _currentOffset = Offset.zero;
+  double _lastScale = 1.0;
+  double _currentScale = 1.0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('BottomAppBar'),
-      ),
-      body: SafeArea(
-        child: Center(
-          child: Text(
-            'Welcome to the BottomAppBar Example!',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-        ),
-      ),
-      bottomNavigationBar: BottomAppBar(
-        color: Colors.blue.shade200,
-        shape: CircularNotchedRectangle(),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+      body: _buildBody(context),
+    );
+  }
+
+  Widget _buildBody(BuildContext context) {
+    return GestureDetector(
+      onLongPress: _onLongPress,
+      child: GestureDetector(
+        onScaleStart: _onScaleStart,
+        onScaleUpdate: _onScaleUpdate,
+        onDoubleTap: _onDoubleTap,
+        child: Stack(
+          fit: StackFit.expand,
           children: <Widget>[
-            IconButton(
-              icon: Icon(Icons.access_alarm),
-              color: Colors.white,
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Alarm Icon Pressed")),
-                );
-              },
-            ),
-            IconButton(
-              icon: Icon(Icons.bookmark_border),
-              color: Colors.white,
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Bookmark Icon Pressed")),
-                );
-              },
-            ),
-            IconButton(
-              icon: Icon(Icons.email),
-              color: Colors.white,
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Email Icon Pressed")),
-                );
-              },
-            ),
+            _transformScaleAndTranslate(),
+            _positionedStatusBar(context),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        child: Icon(Icons.add),
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("Floating Action Button Pressed")),
-          );
-        },
+    );
+  }
+
+  void _onScaleStart(ScaleStartDetails details) {
+    setState(() {
+      _startLastOffset = details.focalPoint;
+      _lastOffset = _currentOffset;
+      _lastScale = _currentScale;
+    });
+  }
+
+  void _onScaleUpdate(ScaleUpdateDetails details) {
+    double currentScale = _lastScale * details.scale;
+    if (currentScale < 0.5) currentScale = 0.5;
+    if (currentScale > 16.0) currentScale = 16.0;
+
+    Offset offsetAdjustedForScale =
+        (_startLastOffset - _lastOffset) / _lastScale;
+    Offset currentOffset =
+        details.focalPoint - (offsetAdjustedForScale * _currentScale);
+
+    setState(() {
+      _currentScale = currentScale;
+      _currentOffset = currentOffset;
+    });
+  }
+
+  void _onDoubleTap() {
+    setState(() {
+      double currentScale = _lastScale * 2.0;
+      if (currentScale > 16.0) {
+        _resetToDefaultValues();
+      } else {
+        _lastScale = currentScale;
+        _currentScale = currentScale;
+        _lastOffset = _currentOffset;
+      }
+    });
+  }
+
+  void _onLongPress() {
+    setState(() {
+      _resetToDefaultValues();
+    });
+  }
+
+  void _resetToDefaultValues() {
+    _startLastOffset = Offset.zero;
+    _lastOffset = Offset.zero;
+    _currentOffset = Offset.zero;
+    _lastScale = 1.0;
+    _currentScale = 1.0;
+  }
+
+  Transform _transformScaleAndTranslate() {
+    return Transform.scale(
+      scale: _currentScale,
+      child: Transform.translate(
+        offset: _currentOffset,
+        child: Image.asset('assets/images/BeginningGoogleFlutter-Balloon.png'),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
+    );
+  }
+
+  Positioned _positionedStatusBar(BuildContext context) {
+    return Positioned(
+      top: 0.0,
+      width: MediaQuery.of(context).size.width,
+      child: Container(
+        color: Colors.white54,
+        height: 50.0,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: <Widget>[
+            Text('Scale: ${_currentScale.toStringAsFixed(4)}'),
+            Text('Offset: (${_currentOffset.dx.toStringAsFixed(1)}, ${_currentOffset.dy.toStringAsFixed(1)})'),
+          ],
+        ),
+      ),
     );
   }
 }
