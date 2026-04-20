@@ -14,9 +14,7 @@ class _HomeState extends State<Home> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: _buildBody(context),
-    );
+    return Scaffold(body: _buildBody(context));
   }
 
   Widget _buildBody(BuildContext context) {
@@ -93,7 +91,9 @@ class _HomeState extends State<Home> {
       scale: _currentScale,
       child: Transform.translate(
         offset: _currentOffset,
-        child: Image.asset('assets/images/elephant.jpg'),
+        child: Image.network(
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOTuxxfjkdxhC9UnywPmxjjkP9_pOn3IP5yw&s',
+        ),
       ),
     );
   }
@@ -109,10 +109,13 @@ class _HomeState extends State<Home> {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: <Widget>[
             Text('Scale: ${_currentScale.toStringAsFixed(4)}'),
-            Text('Offset: (${_currentOffset.dx.toStringAsFixed(1)}, ${_currentOffset.dy.toStringAsFixed(1)})'),
+            Text(
+              'Offset: (${_currentOffset.dx.toStringAsFixed(1)}, ${_currentOffset.dy.toStringAsFixed(1)})',
+            ),
           ],
         ),
       ),
     );
   }
 }
+
